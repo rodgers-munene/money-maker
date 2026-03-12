@@ -1,0 +1,100 @@
+# Forex Trading Bot Configuration
+
+# Trading Mode: paper, backtest, live
+mode: paper
+
+# Forex Pairs to Trade
+pairs:
+  - "EUR/USD"
+  - "GBP/USD"
+  - "USD/JPY"
+  - "AUD/USD"
+  - "USD/CAD"
+  - "NZD/USD"
+
+# Timeframe: 1m, 5m, 15m, 30m, 1h, 4h, 1d
+timeframe: 1h
+
+# Risk Management
+risk:
+  # Percentage of capital to risk per trade (1-2% recommended)
+  risk_percent: 1.0
+  # Maximum open positions
+  max_positions: 3
+  # Stop loss in pips
+  stop_loss_pips: 50
+  # Take profit in pips
+  take_profit_pips: 100
+  # Risk/Reward ratio minimum
+  min_rr_ratio: 1.5
+  # Maximum daily loss percentage
+  max_daily_loss: 5.0
+  # Maximum drawdown percentage
+  max_drawdown: 15.0
+
+# Strategy Parameters
+strategies:
+  # Moving Average Crossover
+  ma_crossover:
+    enabled: true
+    fast_period: 10
+    slow_period: 30
+    weight: 0.25
+
+  # EMA Pullback
+  ema_pullback:
+    enabled: true
+    ema_period: 20
+    rsi_period: 14
+    rsi_oversold: 30
+    rsi_overbought: 70
+    weight: 0.25
+
+  # Breakout (Previous High/Low)
+  breakout:
+    enabled: true
+    lookback_period: 20
+    volume_filter: true
+    weight: 0.25
+
+  # Donchian Channel Breakout
+  donchian:
+    enabled: true
+    period: 20
+    weight: 0.25
+
+# Data Settings
+data:
+  # Historical data directory
+  data_dir: ./data
+  # Cache data locally
+  cache_data: true
+
+# Backtest Settings
+backtest:
+  # Initial capital
+  initial_capital: 10000
+  # Commission per trade (percentage)
+  commission: 0.0001
+  # Slippage in pips
+  slippage: 1
+
+# API Configuration (for live/paper trading)
+api:
+  # Provider: oanda, fxcm, etc.
+  provider: oanda
+  account_type: practice  # practice or live
+  api_key: ${OANDA_API_KEY}
+  account_id: ${OANDA_ACCOUNT_ID}
+
+# Logging
+logging:
+  level: INFO
+  log_dir: ./logs
+  save_trades: true
+
+# Notifications
+notifications:
+  email_enabled: false
+  telegram_enabled: false
+  discord_webhook: null
